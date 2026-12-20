@@ -126,7 +126,7 @@ export const StampSimulator: React.FC<{ lang: Lang }> = ({ lang }) => {
               <div className="absolute bottom-14 left-12 w-5 h-5 rounded-full bg-[#E8A817]/75" />
             </div>
 
-            {/* Stamp 2: Main Logo Stamp */}
+            {/* Stamp 2: Main Logo Stamp — REAL official Final B transparent PNG with multiply blend */}
             <div
               className={`relative z-10 transition-all duration-400 ${
                 showMainStamp
@@ -134,11 +134,7 @@ export const StampSimulator: React.FC<{ lang: Lang }> = ({ lang }) => {
                   : 'opacity-0 scale-75 rotate-0'
               }`}
             >
-              <GreenwichLogo
-                className="w-56 sm:w-64 h-auto drop-shadow-[0_1px_0_rgba(255,255,255,0.2)]"
-                inkColor="#1B1917"
-                circleColor="#E8A817"
-              />
+              <GreenwichLogo className="w-60 sm:w-72 h-auto mix-blend-multiply" />
             </div>
 
             {/* Stamp 3: Info & Master QR Code Stamp */}

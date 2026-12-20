@@ -304,26 +304,81 @@ export const GALLERY_ASSETS: GalleryItem[] = [
   },
 ];
 
+export const LOGO_ASSETS: { versionA: GalleryItem; versionB: GalleryItem } = {
+  versionA: {
+    id: 'logo-version-a',
+    src: '/images/logo-a.jpg',
+    tag: { fa: 'نسخه A (آرشیو اولیه)', en: 'Version A (Initial Archive)' },
+    title: {
+      fa: 'لوگوی نسخه A — فرم کاراکتر و همبرگر فشرده',
+      en: 'Version A Logo — Compact Burger & Character Form',
+    },
+    subtitle: {
+      fa: 'تمرکز ۱۰۰٪ بر فرم هنری و کاراکتر، پیش از توسعه فروشگاه',
+      en: '100% Artistic Character Exploration Prior to Expansion',
+    },
+    description: {
+      fa: 'نسخه اولیه تایید شده (Final A) که در آن تمام حروف دست‌نویس «گرینویچ» به صورت فشرده درون یک فرم همبرگر/چهره با حاشیه زرد قرار گرفته بودند. با وجود جذابیت هنری خاص، در مقیاس کوچک و بسته‌بندی خوانایی پایینی داشت.',
+      en: 'The initial approved mark (Final A) packing the hand-drawn "GreenWich" letters into a compact burger/character silhouette with a yellow outline. Distinctive artistically, but low in legibility for scalable packaging.',
+    },
+    usage: {
+      fa: 'آرشیو تاریخچه طراحی برند (فقط برای نمایش روند تحول)',
+      en: 'Historical design archive (for evolution storytelling only)',
+    },
+    specs: [
+      { fa: 'نسخه آرشیوی — غیرفعال', en: 'Archived — Retired' },
+      { fa: 'فرم فشرده همبرگری', en: 'Compact Burger Silhouette' },
+      { fa: 'خوانایی پایین در فاصله دور', en: 'Low Distance Legibility' },
+    ],
+  },
+  versionB: {
+    id: 'logo-version-b',
+    src: '/images/logo-b.jpg',
+    tag: { fa: 'نسخه B (تایید شده نهایی)', en: 'Version B (Approved Final)' },
+    title: {
+      fa: 'لوگوی رسمی نسخه B (Final B)',
+      en: 'Official Version B Logo (Final B)',
+    },
+    subtitle: {
+      fa: 'خوانایی فوری + تلفیق کاراکتر لپ‌پر در حرف «چ»',
+      en: 'Instant Legibility + Chubby-Cheek Persona in "چ"',
+    },
+    description: {
+      fa: 'نسخه نهایی و رسمی برند گرینویچ. کلمه «گرینویچ» با دست‌خط روان و خوانا نوشته شده و دایره زرد اختصاصی (#F9B548) به سمت چپ و پشت حرف «چ» منتقل شده تا چهره لپ‌پر غذاخور را به عنوان لوگومارک برجسته کند.',
+      en: 'The official approved GreenWich identity. The freehand Persian wordmark flows with effortless legibility while the signature yellow circle (#F9B548) frames the left-side "چ" as the eating character icon.',
+    },
+    usage: {
+      fa: 'لوگوی اصلی و رسمی در تمامی بسته‌بندی‌ها، تابلوها، مهرها و فضای دیجیتال',
+      en: 'Master official identity across all packaging, signage, stamps & digital',
+    },
+    specs: [
+      { fa: 'نسخه فعال و تایید شده', en: 'Active Approved Identity' },
+      { fa: 'زرد اختصاصی #F9B548', en: 'Signature Yellow #F9B548' },
+      { fa: 'مقیاس‌پذیر برای چاپ و مهر', en: 'Stamp & Print Scalable' },
+    ],
+  },
+};
+
 export const COLOR_PALETTE: ColorToken[] = [
   {
-    name: { fa: 'زرد اختصاصی گرینویچ', en: 'GreenWich Signature Yellow' },
+    name: { fa: 'زرد اختصاصی لوگو (Final B)', en: 'Official Logo Yellow (Final B)' },
+    hex: '#F9B548',
+    role: {
+      fa: 'رنگ دقیق دایره پشت حرف «چ» در لوگوی رسمی نسخه B و پترن نقطه‌های بسته‌بندی',
+      en: 'Exact warm golden-yellow of the "چ" circle in the official Final B logo & packaging dots',
+    },
+    textDark: true,
+    cmyk: '0 / 27 / 71 / 2',
+  },
+  {
+    name: { fa: 'زرد هشدار کمپین محیطی', en: 'Caution Tape Vivid Yellow' },
     hex: '#FFD400',
     role: {
-      fa: 'رنگ اصلی برند، دایره پشت «چ»، نوارهای هشدار و دکمه‌های اصلی',
-      en: 'Primary brand accent, "چ" framing circle, caution tapes & primary CTAs',
+      fa: 'زرد پرانرژی نوارهای «خطر سقوط با شکم» روی شیشه مغازه و پایه پیتزا',
+      en: 'High-visibility yellow for storefront caution tapes & embossed pizza savers',
     },
     textDark: true,
     cmyk: '0 / 17 / 100 / 0',
-  },
-  {
-    name: { fa: 'زرد خردلی چاپ کرافت', en: 'Kraft Mustard Gold' },
-    hex: '#E8A817',
-    role: {
-      fa: 'تون گرم زرد هنگام مهر شدن روی مقوا و کاغذ کرافت',
-      en: 'Warm golden tone achieved when yellow ink stamps onto raw kraft paper',
-    },
-    textDark: true,
-    cmyk: '0 / 28 / 90 / 9',
   },
   {
     name: { fa: 'مشکی عمیق (Deep Black)', en: 'Deep Contrast Black' },

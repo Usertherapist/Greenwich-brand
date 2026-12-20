@@ -25,14 +25,11 @@ import {
   GALLERY_ASSETS,
   GalleryItem,
   Lang,
+  LOGO_ASSETS,
   NAV_ITEMS,
   STORY_PILLARS,
 } from './data/brandData';
-import {
-  ChubbyCheekMotion,
-  DraftASketchVisual,
-  GreenwichLogo,
-} from './components/GreenwichLogo';
+import { GreenwichLogo } from './components/GreenwichLogo';
 import { StampSimulator } from './components/StampSimulator';
 import { Lightbox } from './components/Lightbox';
 
@@ -115,8 +112,12 @@ export function App() {
       <header className="sticky top-0 z-40 bg-gw-cream/90 backdrop-blur-md border-b-2 border-gw-black/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           <a href="#top" className="flex items-center gap-3 group">
-            <div className="w-12 h-12 rounded-full bg-gw-yellow border-2 border-gw-black flex items-center justify-center shadow-[0_3px_0_#111111] group-hover:rotate-6 transition-transform">
-              <span className="font-black text-xl leading-none">چ</span>
+            <div className="w-12 h-12 rounded-full bg-white border-2 border-gw-black p-1 flex items-center justify-center shadow-[0_3px_0_#111111] group-hover:rotate-6 transition-transform overflow-hidden">
+              <img
+                src="/images/logo-b-icon.png"
+                alt="GreenWich Icon"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div className="leading-tight">
               <div className="font-black text-lg tracking-tight">
@@ -202,10 +203,15 @@ export function App() {
                 </span>
               </div>
 
-              {/* Main Final B Logotype Display */}
-              <div className="inline-block rounded-[2.5rem] bg-white border-2 border-gw-black px-8 py-6 shadow-[0_10px_0_#FFD400]">
+              {/* Main Official Final B Logotype Display */}
+              <button
+                type="button"
+                onClick={() => setLightboxItem(LOGO_ASSETS.versionB)}
+                className="group relative inline-block rounded-[2.5rem] bg-white border-2 border-gw-black px-8 py-6 shadow-[0_10px_0_#F9B548] hover:-translate-y-0.5 transition-transform"
+                title={lang === 'fa' ? 'مشاهده فایل رسمی نسخه B' : 'Inspect official Final B logo'}
+              >
                 <GreenwichLogo className="w-64 sm:w-80 h-auto" />
-              </div>
+              </button>
 
               <div className="space-y-3">
                 <h1 className="text-3xl sm:text-5xl font-black leading-[1.2] tracking-tight text-gw-black">
@@ -234,34 +240,67 @@ export function App() {
               </div>
             </div>
 
-            {/* Hero Right Column: Interactive Motion Preview + Hero Photo Card */}
+            {/* Hero Right Column: Official Final B & Packaging Visual Showcase (NO fake motion/shapes) */}
             <div className="lg:col-span-5 space-y-5">
-              <ChubbyCheekMotion lang={lang} compact />
-
               <button
                 type="button"
                 onClick={() => setLightboxItem(GALLERY_ASSETS[0])}
-                className="group w-full relative rounded-[2rem] overflow-hidden border-2 border-gw-black shadow-[0_8px_0_#111111] text-start"
+                className="group w-full relative rounded-[2rem] overflow-hidden border-2 border-gw-black shadow-[0_10px_0_#111111] text-start block"
               >
                 <img
                   src="/images/burger-boxes.jpg"
                   alt={GALLERY_ASSETS[0].title[lang]}
-                  className="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-64 sm:h-72 object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end justify-between p-4">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex items-end justify-between p-5">
                   <div>
-                    <span className="text-[11px] font-extrabold text-gw-yellow block">
-                      {lang === 'fa' ? 'تصویر شاخص بسته‌بندی' : 'Featured Studio Shot'}
+                    <span className="text-xs font-extrabold text-[#F9B548] block mb-0.5">
+                      {lang === 'fa' ? 'تصویر شاخص بسته‌بندی' : 'Featured Studio Packaging'}
                     </span>
-                    <span className="text-sm font-black text-white">
+                    <span className="text-base font-black text-white">
                       {GALLERY_ASSETS[0].title[lang]}
                     </span>
                   </div>
-                  <span className="rounded-full bg-gw-yellow text-gw-black p-2.5 border border-gw-black">
+                  <span className="rounded-full bg-[#F9B548] text-gw-black p-2.5 border-2 border-gw-black">
                     <Maximize2 className="w-4 h-4" />
                   </span>
                 </div>
               </button>
+
+              <div className="grid grid-cols-2 gap-4">
+                <button
+                  type="button"
+                  onClick={() => setLightboxItem(GALLERY_ASSETS[1])}
+                  className="group relative rounded-[1.75rem] overflow-hidden border-2 border-gw-black shadow-[0_6px_0_#111111] block"
+                >
+                  <img
+                    src="/images/hotdog-wrap.jpg"
+                    alt={GALLERY_ASSETS[1].title[lang]}
+                    className="w-full h-36 object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3 text-start">
+                    <span className="text-[11px] font-extrabold text-white block truncate">
+                      {GALLERY_ASSETS[1].title[lang]}
+                    </span>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLightboxItem(GALLERY_ASSETS[2])}
+                  className="group relative rounded-[1.75rem] overflow-hidden border-2 border-gw-black shadow-[0_6px_0_#111111] block"
+                >
+                  <img
+                    src="/images/pizza-saver.jpg"
+                    alt={GALLERY_ASSETS[2].title[lang]}
+                    className="w-full h-36 object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3 text-start">
+                    <span className="text-[11px] font-extrabold text-white block truncate">
+                      {GALLERY_ASSETS[2].title[lang]}
+                    </span>
+                  </div>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -355,17 +394,17 @@ export function App() {
             </div>
           </div>
 
-          {/* Phase 1: Draft A Grid */}
+          {/* Phase 1: Official Version A Showcase + Exploration Notes (NO fake SVGs) */}
           <div className="rounded-[2.5rem] bg-white/5 border border-white/15 p-6 sm:p-10 mb-10">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
               <div>
-                <span className="inline-block rounded-full bg-white/10 text-gw-yellow px-4 py-1.5 text-xs font-extrabold mb-2">
-                  {lang === 'fa' ? 'فاز اول — آرشیو تاریخچه (Draft A & Final A)' : 'Phase 01 — Archive (Draft A & Final A)'}
+                <span className="inline-block rounded-full bg-white/10 text-[#F9B548] px-4 py-1.5 text-xs font-extrabold mb-2">
+                  {lang === 'fa' ? 'فاز اول — آرشیو تاریخچه (Version A / Final A)' : 'Phase 01 — Archive (Version A / Final A)'}
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-black">
                   {lang === 'fa'
-                    ? 'تمرکز ۱۰۰٪ بر فرم کاراکتر و همبرگر'
-                    : '100% Focus on Artistic Shape & Burger Silhouette'}
+                    ? 'نسخه A: تمرکز ۱۰۰٪ بر فرم کاراکتر و همبرگر'
+                    : 'Version A: 100% Focus on Character & Burger Silhouette'}
                 </h3>
               </div>
               <div className="rounded-full bg-red-500/15 border border-red-400/35 text-red-300 px-5 py-2.5 text-xs font-bold">
@@ -375,41 +414,62 @@ export function App() {
               </div>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {DRAFT_A_STUDIES.map((study) => (
-                <div
-                  key={study.id}
-                  className="rounded-[2rem] bg-[#1D1C1A] border border-white/15 p-5 flex flex-col justify-between gap-4 hover:border-gw-yellow/60 transition-colors"
+            <div className="grid lg:grid-cols-12 gap-6 items-center">
+              {/* Real Official Version A Logo Artwork */}
+              <div className="lg:col-span-5">
+                <button
+                  type="button"
+                  onClick={() => setLightboxItem(LOGO_ASSETS.versionA)}
+                  className="group relative block w-full rounded-[2rem] overflow-hidden border-2 border-white/20 bg-[#141414] hover:border-[#F9B548] transition-colors"
                 >
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="font-mono text-xs font-bold text-gw-yellow">
+                  <img
+                    src="/images/logo-a.jpg"
+                    alt={LOGO_ASSETS.versionA.title[lang]}
+                    className="w-full aspect-square object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute bottom-4 inset-x-4 rounded-full bg-black/80 backdrop-blur-md border border-white/20 px-4 py-2.5 flex items-center justify-between text-start">
+                    <span className="text-xs font-extrabold text-[#F9B548]">
+                      {lang === 'fa' ? 'فایل رسمی نسخه A (Final A)' : 'Official Version A Artwork'}
+                    </span>
+                    <Maximize2 className="w-4 h-4 text-white shrink-0" />
+                  </div>
+                </button>
+              </div>
+
+              {/* 4 Documented Version A Exploratory Notes */}
+              <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+                {DRAFT_A_STUDIES.map((study) => (
+                  <div
+                    key={study.id}
+                    className="rounded-[1.75rem] bg-[#1D1C1A] border border-white/15 p-5 flex flex-col justify-between gap-3 hover:border-[#F9B548]/60 transition-colors"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="rounded-full bg-[#F9B548]/15 text-[#F9B548] border border-[#F9B548]/30 px-3 py-1 font-mono text-xs font-bold">
                         {study.number}
                       </span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-white/40">
-                        {lang === 'fa' ? 'اتود اولیه' : 'Draft A'}
+                      <span className="text-[11px] font-bold text-white/45">
+                        {lang === 'fa' ? 'مسیر اتود نسخه A' : 'Draft A Direction'}
                       </span>
                     </div>
-                    <div className="rounded-2xl bg-gw-cream/95 p-3 mb-4">
-                      <DraftASketchVisual variant={study.id} />
+                    <div>
+                      <h4 className="font-extrabold text-base text-white mb-1.5">
+                        {study.title[lang]}
+                      </h4>
+                      <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
+                        {study.description[lang]}
+                      </p>
                     </div>
-                    <h4 className="font-extrabold text-base text-white mb-1.5">
-                      {study.title[lang]}
-                    </h4>
-                    <p className="text-xs text-white/65 leading-relaxed">
-                      {study.description[lang]}
-                    </p>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Phase 2: Why Rebrand → Final B */}
-          <div className="rounded-[2.5rem] bg-gw-yellow text-gw-black border-2 border-gw-yellow p-6 sm:p-10 shadow-[0_14px_0_rgba(255,212,0,0.22)]">
+          {/* Phase 2: Why Rebrand → Official Final B */}
+          <div className="rounded-[2.5rem] bg-[#F9B548] text-gw-black border-2 border-[#F9B548] p-6 sm:p-10 shadow-[0_14px_0_rgba(249,181,72,0.22)]">
             <div className="grid lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-5 space-y-5">
-                <span className="inline-flex items-center gap-2 rounded-full bg-gw-black text-gw-yellow px-4 py-1.5 text-xs font-extrabold">
+                <span className="inline-flex items-center gap-2 rounded-full bg-gw-black text-[#F9B548] px-4 py-1.5 text-xs font-extrabold">
                   <CheckCircle2 className="w-4 h-4" />
                   {lang === 'fa' ? 'فاز دوم — ری‌برند نهایی (Final B)' : 'Phase 02 — Approved Rebrand (Final B)'}
                 </span>
@@ -424,9 +484,20 @@ export function App() {
                     : 'As GreenWich grew and prepared to expand, the brief shifted decisively toward scalable packaging, instant distance readability, and effortless stamping.'}
                 </p>
 
-                <div className="rounded-[2rem] bg-white border-2 border-gw-black p-6 flex items-center justify-center shadow-[0_6px_0_#111111]">
-                  <GreenwichLogo className="w-60 h-auto" />
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setLightboxItem(LOGO_ASSETS.versionB)}
+                  className="group relative w-full rounded-[2rem] bg-white border-2 border-gw-black p-6 flex items-center justify-center shadow-[0_6px_0_#111111] hover:-translate-y-0.5 transition-transform"
+                >
+                  <img
+                    src="/images/logo-b.jpg"
+                    alt={LOGO_ASSETS.versionB.title[lang]}
+                    className="w-full max-w-[280px] h-auto object-contain"
+                  />
+                  <span className="absolute bottom-3 end-3 rounded-full bg-gw-black text-[#F9B548] p-2">
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  </span>
+                </button>
               </div>
 
               <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
@@ -465,67 +536,69 @@ export function App() {
             </h2>
             <p className="text-base sm:text-lg text-gw-black/75 leading-relaxed">
               {lang === 'fa'
-                ? 'روی هر بخش از ساختار لوگوی Final B کلیک کنید تا جزئیات مهندسی بصری آن را ببینید، و با اسلایدر موشن تبدیل «چ» به صورت لپ‌پر را تجربه کنید.'
-                : 'Select any hotspot on the Final B logotype to inspect its visual anatomy, and scrub the motion player to watch "چ" transform into the chubby-cheek character.'}
+                ? 'روی هر بخش از لوگوی رسمی Final B کلیک کنید تا جزئیات مهندسی بصری و کاربرد مستقل لوگومارک «چ» را ببینید.'
+                : 'Select any hotspot on the official Final B logo to inspect its visual anatomy and standalone "چ" logomark usage.'}
             </p>
           </div>
 
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             {/* Interactive Anatomy Board */}
             <div className="lg:col-span-7 rounded-[2.25rem] bg-white border-2 border-gw-black p-6 sm:p-8 shadow-[0_10px_0_#111111]">
-              {/* Interactive Stage */}
-              <div className="relative rounded-[1.75rem] bg-gw-cream border-2 border-dashed border-gw-black/25 p-8 sm:p-12 flex items-center justify-center mb-6 overflow-hidden">
-                <GreenwichLogo className="w-full max-w-md h-auto" />
+              {/* Interactive Stage on REAL Final B Logo */}
+              <div className="relative rounded-[1.75rem] bg-white border-2 border-dashed border-gw-black/25 p-8 sm:p-12 flex items-center justify-center mb-6 overflow-hidden">
+                <div className="relative w-full max-w-md">
+                  <GreenwichLogo className="w-full h-auto" />
 
-                {/* Interactive Hotspot Pins */}
-                <button
-                  type="button"
-                  onClick={() => setActiveHotspot('che')}
-                  className={`absolute left-[23%] top-[52%] -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full border-2 border-gw-black font-black text-sm transition-transform ${
-                    activeHotspot === 'che'
-                      ? 'bg-gw-black text-gw-yellow scale-115 ring-4 ring-gw-yellow'
-                      : 'bg-gw-yellow text-gw-black hover:scale-110'
-                  }`}
-                  title={anatomyDetails.che.label[lang]}
-                >
-                  ۱
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveHotspot('circle')}
-                  className={`absolute left-[13%] top-[30%] -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full border-2 border-gw-black font-black text-sm transition-transform ${
-                    activeHotspot === 'circle'
-                      ? 'bg-gw-black text-gw-yellow scale-115 ring-4 ring-gw-yellow'
-                      : 'bg-gw-yellow text-gw-black hover:scale-110'
-                  }`}
-                  title={anatomyDetails.circle.label[lang]}
-                >
-                  ۲
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveHotspot('script')}
-                  className={`absolute right-[24%] top-[34%] translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full border-2 border-gw-black font-black text-sm transition-transform ${
-                    activeHotspot === 'script'
-                      ? 'bg-gw-black text-gw-yellow scale-115 ring-4 ring-gw-yellow'
-                      : 'bg-gw-yellow text-gw-black hover:scale-110'
-                  }`}
-                  title={anatomyDetails.script.label[lang]}
-                >
-                  ۳
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveHotspot('ink')}
-                  className={`absolute left-[50%] bottom-[16%] -translate-x-1/2 w-10 h-10 rounded-full border-2 border-gw-black font-black text-sm transition-transform ${
-                    activeHotspot === 'ink'
-                      ? 'bg-gw-black text-gw-yellow scale-115 ring-4 ring-gw-yellow'
-                      : 'bg-gw-yellow text-gw-black hover:scale-110'
-                  }`}
-                  title={anatomyDetails.ink.label[lang]}
-                >
-                  ۴
-                </button>
+                  {/* Interactive Hotspot Pins aligned to REAL logo-b.png */}
+                  <button
+                    type="button"
+                    onClick={() => setActiveHotspot('che')}
+                    className={`absolute left-[22%] top-[58%] -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full border-2 border-gw-black font-black text-sm transition-transform ${
+                      activeHotspot === 'che'
+                        ? 'bg-gw-black text-[#F9B548] scale-115 ring-4 ring-[#F9B548]'
+                        : 'bg-[#F9B548] text-gw-black hover:scale-110'
+                    }`}
+                    title={anatomyDetails.che.label[lang]}
+                  >
+                    ۱
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveHotspot('circle')}
+                    className={`absolute left-[13%] top-[22%] -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full border-2 border-gw-black font-black text-sm transition-transform ${
+                      activeHotspot === 'circle'
+                        ? 'bg-gw-black text-[#F9B548] scale-115 ring-4 ring-[#F9B548]'
+                        : 'bg-[#F9B548] text-gw-black hover:scale-110'
+                    }`}
+                    title={anatomyDetails.circle.label[lang]}
+                  >
+                    ۲
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveHotspot('script')}
+                    className={`absolute left-[84%] top-[24%] -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full border-2 border-gw-black font-black text-sm transition-transform ${
+                      activeHotspot === 'script'
+                        ? 'bg-gw-black text-[#F9B548] scale-115 ring-4 ring-[#F9B548]'
+                        : 'bg-[#F9B548] text-gw-black hover:scale-110'
+                    }`}
+                    title={anatomyDetails.script.label[lang]}
+                  >
+                    ۳
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveHotspot('ink')}
+                    className={`absolute left-[58%] top-[54%] -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full border-2 border-gw-black font-black text-sm transition-transform ${
+                      activeHotspot === 'ink'
+                        ? 'bg-gw-black text-[#F9B548] scale-115 ring-4 ring-[#F9B548]'
+                        : 'bg-[#F9B548] text-gw-black hover:scale-110'
+                    }`}
+                    title={anatomyDetails.ink.label[lang]}
+                  >
+                    ۴
+                  </button>
+                </div>
               </div>
 
               {/* Pill Tabs for Hotspots */}
@@ -557,9 +630,40 @@ export function App() {
               </div>
             </div>
 
-            {/* Motion Showcase */}
-            <div className="lg:col-span-5">
-              <ChubbyCheekMotion lang={lang} />
+            {/* Official "چ" Logomark Crop Card (Real Final B artwork only) */}
+            <div className="lg:col-span-5 rounded-[2.25rem] border-2 border-gw-black bg-gw-black text-white p-6 sm:p-8 shadow-[0_10px_0_#F9B548] space-y-6">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#F9B548]/15 text-[#F9B548] px-4 py-1.5 text-xs font-extrabold border border-[#F9B548]/35 mb-3">
+                  {lang === 'fa' ? 'لوگومارک استخراج‌شده از نسخه B' : 'Extracted Logomark — Final B'}
+                </span>
+                <h3 className="text-xl sm:text-2xl font-black">
+                  {lang === 'fa' ? 'نشانه مستقل حرف «چ» و دایره زرد' : 'Standalone "چ" Persona Mark'}
+                </h3>
+              </div>
+
+              <div className="rounded-[1.75rem] bg-white p-8 flex items-center justify-center">
+                <img
+                  src="/images/logo-b-icon.png"
+                  alt="GreenWich Official Ch Mark"
+                  className="w-48 h-48 object-contain select-none"
+                  draggable={false}
+                />
+              </div>
+
+              <p className="text-sm text-white/80 leading-relaxed">
+                {lang === 'fa'
+                  ? 'بخش سمت چپ لوگوی رسمی Final B (حرف «چ» درون دایره زرد #F9B548) به عنوان آیکون اپلیکیشن، پروفایل شبکه‌های اجتماعی، مهر کوچک و پایه پیتزا عمل می‌کند.'
+                  : 'The left anchor of the official Final B logo ("چ" inside the #F9B548 circle) acts as the standalone app icon, social avatar, mini-stamp, and micro-branding mark.'}
+              </p>
+
+              <button
+                type="button"
+                onClick={() => setLightboxItem(LOGO_ASSETS.versionB)}
+                className="w-full gw-btn-primary"
+              >
+                <Maximize2 className="w-4 h-4" />
+                {lang === 'fa' ? 'مشاهده کامل لوگوی رسمی Final B' : 'View Full Official Final B Logo'}
+              </button>
             </div>
           </div>
         </div>
@@ -952,9 +1056,9 @@ export function App() {
               </div>
               <a
                 href="#anatomy"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gw-yellow text-gw-black font-extrabold px-5 py-3 text-xs hover:bg-amber-300 transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F9B548] text-gw-black font-extrabold px-5 py-3 text-xs hover:bg-amber-300 transition-colors"
               >
-                {lang === 'fa' ? 'تست نسخه تعاملی بالا' : 'Try Interactive Preview Above'}
+                {lang === 'fa' ? 'مشاهده آناتومی لوگوی Final B' : 'Inspect Final B Logo Anatomy'}
               </a>
             </div>
           </div>
