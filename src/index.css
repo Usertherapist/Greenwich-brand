@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Vazirmatn', 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #FFFDF5;
+    color: #111111;
+    overflow-x: hidden;
+  }
+
+  html[dir='ltr'] body {
+    font-family: 'Plus Jakarta Sans', 'Vazirmatn', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* Per Greenwich UI Guidelines: Buttons MUST be completely rounded-full (pill-shaped)
+     with extra generous vertical padding for a chubby, soft, playful feel */
+  .gw-btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-gw-yellow text-gw-black font-extrabold px-8 py-4 text-base shadow-[0_6px_0_#111111] border-2 border-gw-black transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_0_#111111] active:translate-y-1 active:shadow-[0_2px_0_#111111];
+  }
+
+  .gw-btn-dark {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-gw-black text-gw-yellow font-bold px-8 py-4 text-base border-2 border-gw-black shadow-[0_6px_0_#FFD400] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_0_#FFD400] active:translate-y-1 active:shadow-[0_2px_0_#FFD400];
+  }
+
+  .gw-btn-outline {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-white text-gw-black font-bold px-7 py-3.5 text-sm border-2 border-gw-black transition-all duration-200 hover:bg-gw-yellow;
+  }
+
+  .gw-pill-badge {
+    @apply inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold tracking-wide border border-gw-black/15;
+  }
+}
+
+/* Subtle kraft paper grain texture */
+.kraft-surface {
+  background-color: #D5AF82;
+  background-image: radial-gradient(rgba(17, 17, 17, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 0);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+}
+
+/* Yellow dot pattern background */
+.gw-dots-bg {
+  background-image: radial-gradient(#FFD400 2.5px, transparent 2.5px);
+  background-size: 28px 28px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #FFFDF5;
+}
+::-webkit-scrollbar-thumb {
+  background: #111111;
+  border-radius: 999px;
+  border: 2px solid #FFFDF5;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FFD400;
+}
